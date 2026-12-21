@@ -75,7 +75,7 @@ def setup_dependencies():
         raise RuntimeError(f"Playwright Chromium install failed:\n{res.stderr}")
 
     subprocess.run(
-        "apt-get -qq update && apt-get -qq install -y "
+        "sudo apt-get -qq update && sudo apt-get -qq install -y "
         "ffmpeg espeak-ng fonts-liberation fonts-dejavu-core >/dev/null 2>&1",
         shell=True,
         check=True,
