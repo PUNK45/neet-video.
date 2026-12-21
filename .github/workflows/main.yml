@@ -1,0 +1,32 @@
+
+
+name: Generate NEET Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run NEET video generator
+        run: python "nova_neet_video (1).py"
+
+      - name: Upload generated video
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEET-550-Motivational-Video
+          path: nova_neet_550.mp4
+          if-no-files-found: error
+          retention-days: 7
+          
